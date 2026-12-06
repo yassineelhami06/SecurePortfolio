@@ -153,4 +153,4 @@ Test d’altération : modifier un octet du fichier `.enc` donne un hash différ
 
 ## Auteur
 
-Yassine El Hami · ENIAD · Technologie Blockchain
+Yassine El Hami - Walid Zehraoui - Yahya Ouarak · ENIAD · Technologie Blockchain
