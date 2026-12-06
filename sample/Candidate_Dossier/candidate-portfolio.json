@@ -1,0 +1,45 @@
+{
+  "candidate": {
+    "name": "Yassine El Hami",
+    "filiere": "IRSI",
+    "school": "ENIAD",
+    "email": "candidate@example.com"
+  },
+  "academic": [
+    {
+      "level": "Baccalaureate",
+      "year": "2021"
+    },
+    {
+      "level": "Engineering cycle - IRSI",
+      "year": "2026"
+    }
+  ],
+  "professional": [
+    {
+      "type": "Internship",
+      "company": "Demo Company",
+      "duration": "2 months"
+    }
+  ],
+  "projects": [
+    "IoT Project",
+    "Cloud Project",
+    "Blockchain Project"
+  ],
+  "documents": [
+    "01_Personal_Documents/CV.pdf",
+    "01_Personal_Documents/Identity_Document.pdf",
+    "02_Academic_Documents/Baccalaureate.pdf",
+    "02_Academic_Documents/Enrollment_Certificate.pdf",
+    "02_Academic_Documents/Transcript_S5.pdf",
+    "02_Academic_Documents/Transcript_S6.pdf",
+    "02_Academic_Documents/Transcript_S7.pdf",
+    "03_Internships/Internship_Certificate.pdf",
+    "04_Motivation/Cover_Letter.pdf",
+    "04_Motivation/Motivation_Letter.pdf",
+    "05_Projects/IoT_Project.pdf",
+    "05_Projects/Cloud_Project.pdf",
+    "05_Projects/Blockchain_Project.pdf"
+  ]
+}

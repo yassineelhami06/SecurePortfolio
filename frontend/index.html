@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecurePortfolio – Portfolios professionnels décentralisés</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <h1>SecurePortfolio</h1>
+        <p class="tagline">Dossiers de candidature chiffrés (AES-256-GCM), stockés sur IPFS, vérifiés sur zkSync Era Sepolia</p>
+      </div>
+      <button id="btn-connect" class="primary">Connecter MetaMask</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card status">
+      <div><span class="label">Compte</span> <span id="st-account" class="mono">non connecté</span></div>
+      <div><span class="label">Réseau</span> <span id="st-network">–</span></div>
+      <div><span class="label">Contrat</span> <a id="st-contract" class="mono" target="_blank" rel="noopener">–</a></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="candidate">Candidat</button>
+      <button class="tab" data-tab="recruiter">Recruteur</button>
+      <button class="tab" data-tab="verify">Vérification publique</button>
+    </nav>
+
+    <!-- ===================== CANDIDAT ===================== -->
+    <section id="tab-candidate" class="panel active">
+      <div class="card">
+        <h2>1. Chiffrer le dossier</h2>
+        <p class="hint">Choisissez l’archive ZIP du dossier (JSON + PDF). Le chiffrement AES-256-GCM se fait dans votre navigateur : rien n’est envoyé à un serveur.</p>
+        <input type="file" id="in-zip" accept=".zip">
+        <button id="btn-encrypt">Chiffrer et calculer le hash</button>
+        <div id="out-encrypt" class="result"></div>
+        <div class="row">
+          <button id="btn-dl-enc" class="secondary" disabled>Télécharger candidate-dossier.enc</button>
+          <button id="btn-dl-key" class="secondary" disabled>Télécharger la clé AES</button>
+        </div>
+        <p class="warn">La clé AES ne doit jamais être publiée ni envoyée sur la blockchain ou sur IPFS. Transmettez-la au recruteur par un canal sécurisé.</p>
+      </div>
+
+      <div class="card">
+        <h2>2. Stocker sur IPFS (Pinata)</h2>
+        <p class="hint">Envoyez <code>candidate-dossier.enc</code> sur <a href="https://app.pinata.cloud" target="_blank" rel="noopener">Pinata</a> en choisissant le réseau <strong>Public</strong>, puis collez le CID obtenu.</p>
+        <label for="in-cid">CID IPFS</label>
+        <input type="text" id="in-cid" placeholder="bafkrei...">
+        <label for="in-hash">Hash Keccak-256 (rempli automatiquement après le chiffrement)</label>
+        <input type="text" id="in-hash" placeholder="0x...">
+      </div>
+
+      <div class="card">
+        <h2>3. Enregistrer sur la blockchain</h2>
+        <p class="hint">Crée le portfolio, ou ajoute une nouvelle version s’il existe déjà.</p>
+        <button id="btn-register">Enregistrer le portfolio</button>
+        <div id="out-register" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. Gérer les accès des recruteurs</h2>
+        <label for="in-recruiter">Adresse du recruteur</label>
+        <input type="text" id="in-recruiter" placeholder="0x...">
+        <div class="row">
+          <button id="btn-authorize">Autoriser</button>
+          <button id="btn-revoke" class="danger">Révoquer</button>
+          <button id="btn-check" class="secondary">Vérifier l’autorisation</button>
+        </div>
+        <div id="out-access" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Mon portfolio</h2>
+        <button id="btn-mine" class="secondary">Afficher mon portfolio</button>
+        <div id="out-mine" class="result"></div>
+      </div>
+    </section>
+
+    <!-- ===================== RECRUTEUR ===================== -->
+    <section id="tab-recruiter" class="panel">
+      <div class="card">
+        <h2>1. Consulter un portfolio autorisé</h2>
+        <label for="in-candidate">Adresse du candidat</label>
+        <input type="text" id="in-candidate" placeholder="0x...">
+        <button id="btn-load">Consulter</button>
+        <div id="out-load" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Récupérer le fichier chiffré et vérifier son intégrité</h2>
+        <label for="in-gateway">Passerelle IPFS</label>
+        <input type="text" id="in-gateway">
+        <div class="row">
+          <button id="btn-fetch">Télécharger depuis IPFS</button>
+          <span class="or">ou</span>
+          <input type="file" id="in-enc-file" accept=".enc,*/*">
+        </div>
+        <div id="out-integrity" class="result"></div>
+        <button id="btn-verify-tx" class="secondary" disabled>Enregistrer la vérification sur la blockchain (transaction)</button>
+      </div>
+
+      <div class="card">
+        <h2>3. Déchiffrer</h2>
+        <p class="hint">Collez la clé AES reçue du candidat (64 caractères hexadécimaux) ou chargez le fichier <code>candidate-key.hex</code>.</p>
+        <input type="text" id="in-key" placeholder="clé AES en hexadécimal">
+        <input type="file" id="in-key-file" accept=".hex,.txt">
+        <button id="btn-decrypt" disabled>Déchiffrer et télécharger le ZIP</button>
+        <div id="out-decrypt" class="result"></div>
+      </div>
+    </section>
+
+    <!-- ===================== VÉRIFICATION PUBLIQUE ===================== -->
+    <section id="tab-verify" class="panel">
+      <div class="card">
+        <h2>Vérifier un fichier sans transaction</h2>
+        <p class="hint">Aucun portefeuille nécessaire : le hash du fichier est comparé à celui enregistré sur la blockchain par un appel en lecture.</p>
+        <label for="in-v-candidate">Adresse du candidat</label>
+        <input type="text" id="in-v-candidate" placeholder="0x...">
+        <input type="file" id="in-v-file">
+        <button id="btn-v-check">Vérifier</button>
+        <div id="out-v" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>SecurePortfolio · Atelier 1 · ENIAD · Technologie Blockchain · zkSync Era Sepolia (chain ID 300)</p>
+  </footer>
+
+  <!-- Ethers.js v6 (version fixée) -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="abi.js"></script>
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

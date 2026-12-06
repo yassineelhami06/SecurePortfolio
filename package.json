@@ -1,0 +1,15 @@
+{
+  "name": "secureportfolio",
+  "version": "1.0.0",
+  "description": "Plateforme décentralisée et sécurisée de gestion de portfolios professionnels (zkSync Era Sepolia, IPFS, AES-256-GCM)",
+  "scripts": {
+    "encrypt": "node scripts/encrypt.js",
+    "hash": "node scripts/hash-file.js",
+    "decrypt": "node scripts/decrypt.js",
+    "start": "npx --yes serve frontend"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  },
+  "license": "MIT"
+}

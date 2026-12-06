@@ -1,0 +1,11 @@
+# Secrets — NEVER commit
+candidate-key.hex
+*.key
+.env
+
+# Generated / local files
+node_modules/
+candidate-dossier.zip
+candidate-dossier-decrypted.zip
+recruiter_side/
+history.txt
