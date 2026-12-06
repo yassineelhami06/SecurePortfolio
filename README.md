@@ -84,7 +84,7 @@ SecurePortfolio/
 | Adresse du contrat | `0xeE812cB1C0222f6D1A726c3c74F3Cb54276a330e` |
 | Explorateur | https://sepolia.explorer.zksync.io/address/0xeE812cB1C0222f6D1A726c3c74F3Cb54276a330e |
 | Wallet du candidat | `0xD321C62b771891Ec646993e833359F5b304367f9` |
-| Hash de la transaction de déploiement | `[à compléter]` |
+| Hash de la transaction de déploiement | `0xdd8df7b93f0d653109102d397b208af3c370cf78152f3684bdd124021832479d` |
 
 ## Utilisation
 
